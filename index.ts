@@ -7,6 +7,7 @@ import * as nanoid from 'nanoid';
 import cookieParser from "cookie-parser";
 import { init, players } from './mongo.js';
 import { oauth2 } from './oauth2.js';
+import { getEnvOr } from './utils.js';
 
 dotenv.config();
 
@@ -14,7 +15,7 @@ const app: Express = express();
 const port = process.env.PORT
 
 
-const prefix = process.env.PREFIX != undefined ? process.env.PREFIX : "/"
+const prefix = getEnvOr("PREFIX", "")
 
 interface OAuth2Session {
     access_token: string,
