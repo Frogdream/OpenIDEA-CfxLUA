@@ -5,11 +5,14 @@ import session from 'express-session';
 import {createClient} from 'redis';
 import * as nanoid from 'nanoid';
 import cookieParser from "cookie-parser";
+
+dotenv.config();
+
 import { init, players } from './mongo.js';
 import { oauth2 } from './oauth2.js';
 import { getEnvOr } from './utils.js';
 
-dotenv.config();
+
 
 const app: Express = express();
 const port = process.env.PORT

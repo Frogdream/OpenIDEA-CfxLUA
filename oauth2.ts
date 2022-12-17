@@ -1,7 +1,6 @@
 import axios from "axios";
-import { Express, Request, Response, NextFunction, Router, response } from "express"
+import { Request, Response, NextFunction, Router } from "express"
 import { nanoid } from "nanoid";
-import qs from "qs";
 import url from "url"
 import { getEnvOr } from "./utils.js";
 
@@ -24,6 +23,7 @@ export function oauth2(router: Router) {
         req.session.state = nanoid()
         req.session.redirect = req.query.redirect != undefined ? req.query.redirect as string : "/"
         // TODO: remove hardcoded uri
+    
         res.redirect(`https://discord.com/api/oauth2/authorize?client_id=1001145803227811893&redirect_uri=${REDIRECT_URI}&response_type=code&scope=guilds.join%20identify%20email&state=${req.session.state}`)
     })
 
