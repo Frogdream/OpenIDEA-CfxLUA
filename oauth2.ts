@@ -3,7 +3,7 @@ import { Express, Request, Response, NextFunction, Router, response } from "expr
 import { nanoid } from "nanoid";
 import qs from "qs";
 import url from "url"
-import { getEnvOr } from "./utils";
+import { getEnvOr } from "./utils.js";
 
 let oauth2Routes = ["login", "callback"]
 const REDIRECT_URI = getEnvOr("REDIRECT_URI", "http://127.0.0.1:8000/callback")
