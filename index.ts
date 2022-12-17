@@ -11,7 +11,10 @@ import { oauth2 } from './oauth2.js';
 dotenv.config();
 
 const app: Express = express();
-const port = process.env.PORT;
+const port = process.env.PORT
+
+
+const prefix = process.env.PREFIX != undefined ? process.env.PREFIX : "/"
 
 interface OAuth2Session {
     access_token: string,
@@ -59,13 +62,13 @@ app.use(
 let router = Router()
 oauth2(router)
 
-router.get("/", async (req: Request, res: Response) => {
+router.get(prefix, async (req: Request, res: Response) => {
     let info = await players.findOne({discordID: req.session.discordID})
     res.json({id: req.session.discordID, user: info})
 })
 
 
-app.use("", router)
+app.use(prefix, router)
 
 
 
