@@ -1,13 +1,8 @@
 import express, { Express, Request, Response, Router } from 'express';
-import dotenv from 'dotenv';
 import connectRedis from 'connect-redis';
 import session from 'express-session';
 import {createClient} from 'redis';
-import * as nanoid from 'nanoid';
 import cookieParser from "cookie-parser";
-
-dotenv.config();
-
 import { init, players } from './mongo.js';
 import { oauth2 } from './oauth2.js';
 import { getEnvOr } from './utils.js';
