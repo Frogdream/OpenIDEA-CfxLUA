@@ -39,7 +39,7 @@ export function oauth2(router: Router) {
             client_secret: "j-wSpVK1ZVOS5ceCduyOd6mV88wNHkYs",
             grant_type: 'authorization_code',
             code: code,
-            redirect_uri: 'http://127.0.0.1:8000/callback'
+            redirect_uri: REDIRECT_URI
         }
 
         let d = new url.URLSearchParams(data)
