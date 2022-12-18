@@ -10,7 +10,6 @@ export interface Player {
     email: string,
     isBanned: boolean,
     reason: string | null
-
 }
 export let players: Collection<Player>;
 

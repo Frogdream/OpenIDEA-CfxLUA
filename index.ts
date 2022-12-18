@@ -2,7 +2,6 @@ import express, { Express, Request, Response, Router } from 'express';
 import connectRedis from 'connect-redis';
 import session from 'express-session';
 import {createClient} from 'redis';
-import cookieParser from "cookie-parser";
 import { init, players } from './mongo.js';
 import { oauth2 } from './oauth2.js';
 import { getEnvOr } from './utils.js';
@@ -33,7 +32,6 @@ declare module 'express-session' {
 
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
-app.use(cookieParser())
 
 
 
@@ -49,10 +47,15 @@ redisClient.connect()
 console.log("Connected to Redis")
 app.use(
     session({
-        secret: 'lnm9HP4MMx93pDXvbrHlVNv5ITD4n6',
         store: new RedisStore({ host: '127.0.0.1', port: 6379, client: redisClient}),
         resave: false,
-        saveUninitialized: false
+        saveUninitialized: false,
+        secret: getEnvOr("SESSION_SECRET", ""),
+        cookie: {
+            path: "/",
+            maxAge: 604800000,
+            httpOnly: true,
+        },
     })
 );
 
@@ -61,7 +64,7 @@ app.use(
 let router = Router()
 oauth2(router)
 
-router.get(prefix, async (req: Request, res: Response) => {
+router.get("/info", async (req: Request, res: Response) => {
     let info = await players.findOne({discordID: req.session.discordID})
     res.json({id: req.session.discordID, user: info})
 })

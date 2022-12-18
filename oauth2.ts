@@ -35,8 +35,8 @@ export function oauth2(router: Router) {
             return
         }
         let data = {
-            client_id: "1001145803227811893",
-            client_secret: "j-wSpVK1ZVOS5ceCduyOd6mV88wNHkYs",
+            client_id: getEnvOr("CLIENT_ID", ""),
+            client_secret: getEnvOr("CLIENT_SECRET", ""),
             grant_type: 'authorization_code',
             code: code,
             redirect_uri: REDIRECT_URI
