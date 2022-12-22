@@ -58,6 +58,7 @@ app.use(
 
 
 app.set('view engine', 'ejs');
+app.use(express.static("static"))
 
 
 
@@ -125,7 +126,7 @@ router.get("/discord", async (req: Request, res: Response) => {
     res.redirect("https://discord.gg/gTkUmuBSmD")
 })
 
-app.use(express.static("static"))
+
 
 
 app.use(prefix, router)
