@@ -6,15 +6,19 @@ import { getEnvOr } from "./utils.js";
 
 let oauth2Routes = ["login", "callback"]
 const REDIRECT_URI = getEnvOr("REDIRECT_URI", "http://127.0.0.1:8000/callback")
+const prefix = getEnvOr("PREFIX", "")
+
 
 export function oauth2(router: Router) {
     router.use((req: Request, res: Response, next: NextFunction) => {
-        console.log(`${req.method} - ${req.ip} ${req.path} ${JSON.stringify(req.query)}`)
+        console.log(`${req.method} - ${req.ip} ${req.path} ${JSON.stringify(req.query)} ${JSON.stringify(req.query)}}`)
         if (req.session.oauth2 != undefined || oauth2Routes.includes(req.path.split("/").at(-1)!)) {
             next();
         }
-        else {
+        else if (req.query.nobrowser == "yes") {
             res.json({ result: "not authentificated" })
+        } else {
+            res.redirect(`../login?redirect=${req.path}`)
         }
     })
 
@@ -62,7 +66,7 @@ export function oauth2(router: Router) {
                     expiresAt: Math.round(Date.now() / 1000) + response.data.expires_in,
                 }
                 req.session.discordID = r1.data.id
-                res.redirect("/")
+                res.redirect(req.session.redirect != undefined ? req.session.redirect : "/")
             })
         })
 
