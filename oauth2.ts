@@ -4,7 +4,7 @@ import { nanoid } from "nanoid";
 import url from "url"
 import { getEnvOr } from "./utils.js";
 
-let oauth2Routes = ["login", "callback"]
+let oauth2Routes = ["login", "callback", "failed"]
 const REDIRECT_URI = getEnvOr("REDIRECT_URI", "http://127.0.0.1:8000/callback")
 const prefix = getEnvOr("PREFIX", "")
 
@@ -28,7 +28,7 @@ export function oauth2(router: Router) {
         req.session.redirect = req.query.redirect != undefined ? req.query.redirect as string : "/"
         // TODO: remove hardcoded uri
     
-        res.redirect(`https://discord.com/api/oauth2/authorize?client_id=1001145803227811893&redirect_uri=${REDIRECT_URI}&response_type=code&scope=guilds.join%20identify%20email&state=${req.session.state}`)
+        res.redirect(`https://discord.com/api/oauth2/authorize?client_id=1001145803227811893&redirect_uri=${REDIRECT_URI}&response_type=code&scope=guilds.join%20identify%20email&state=${req.session.state}&prompt=none`)
     })
 
     router.get("/callback", (req: Request, res: Response) => {
