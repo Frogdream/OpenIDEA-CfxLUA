@@ -126,6 +126,10 @@ router.get("/discord", async (req: Request, res: Response) => {
     res.redirect("https://discord.gg/gTkUmuBSmD")
 })
 
+router.get("/dump", async (req: Request, res: Response) => {
+    res.send(req.session)
+})
+
 
 
 
