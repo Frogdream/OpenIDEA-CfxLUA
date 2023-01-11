@@ -1,6 +1,6 @@
 import { Router, Request, Response } from "express";
 import Redis from "ioredis";
-import { players } from "./mongo";
+import { players } from "./mongo.js";
 
 export function configureAuth(router: Router, redisClient: Redis) {
     interface RedisData {
