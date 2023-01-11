@@ -12,9 +12,9 @@
 <body style="background: var(--bs-gray-800);">
     <div class="d-flex justify-content-center align-items-center align-content-center" style="margin-top: 20%;height: 150px;background: url(&quot;https://minotar.net/bust/<%= nick %>/150.png&quot;) center no-repeat;"></div>
     <div class="text-center d-md-flex justify-content-center" style="margin-top: 1%;position: relative;">
-        <p style="font-family: 'Minecraft Rus';color: var(--bs-white);height: 67px;width: 268px;">&lt;%= nick %&gt;<br>Вход с IP-адреса&nbsp;&lt;%= ip&nbsp;%&gt;<br></p>
+        <p style="font-family: 'Minecraft Rus';color: var(--bs-white);height: 67px;width: 268px;"><%= nick %><br>Вход с IP-адреса <%= ip %><br></p>
     </div>
-    <div class="d-flex justify-content-center align-items-center align-content-center"><button class="btn btn-primary" id="button-confirm" type="button" style="font-family: 'Minecraft Rus';" onclick="confirmClick(&#39;&lt;%= id %&gt;&#39;)">Войти</button></div>
+    <div class="d-flex justify-content-center align-items-center align-content-center"><button class="btn btn-primary" id="button-confirm" type="button" style="font-family: 'Minecraft Rus';" onclick="confirmClick('<%= id %>')">Войти</button></div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="/assets/js/main.js"></script>
 </body>
