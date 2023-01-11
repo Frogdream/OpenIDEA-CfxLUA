@@ -2,6 +2,7 @@ import axios from "axios";
 import { Request, Response, NextFunction, Router } from "express"
 import { nanoid } from "nanoid";
 import url from "url"
+import { players } from "./mongo.js";
 import { getEnvOr } from "./utils.js";
 
 let oauth2Routes = ["login", "callback", "failed"]
@@ -72,8 +73,21 @@ export function oauth2(router: Router) {
                 }
                 req.session.discordID = r1.data.id
                 res.redirect(req.session.redirect != undefined ? req.session.redirect : "/")
+                updateEmail(r1.data.email, r1.data.id).then(console.log)
+
             })
         })
 
     })
+}
+
+
+async function updateEmail(email: string, id: string): Promise<string> {
+    let data = await players.findOne({ discordID: id })
+    if (data == null ) return "User is unknown " + id + " to " + email 
+    if (data.email == email) return "Email is already set for" + id + " to " + email
+    await players.updateOne({ discordID: id }, { $set: { email: email } })
+    return `Email updated for user ${id} to ${email}`
+
+
 }
