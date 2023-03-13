@@ -93,5 +93,5 @@ app.listen(port, () => {
 });
 
 app.get("/skins", function (req, res) {
-  res.sendFile(path.join(__dirname, 'build', 'index.html'));
+  res.sendFile(path.join('build', 'index.html'));
 });
