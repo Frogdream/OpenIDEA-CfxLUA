@@ -85,6 +85,7 @@ export function oauth2(router: Router) {
 async function updateEmail(email: string, id: string): Promise<string> {
     let data = await players.findOne({ discordID: id })
     if (data == null ) return "User is unknown " + id + " to " + email 
+    if (email == null) retuen "email is null"
     if (data.email == email) return "Email is already set for" + id + " to " + email
     await players.updateOne({ discordID: id }, { $set: { email: email } })
     return `Email updated for user ${id} to ${email}`
