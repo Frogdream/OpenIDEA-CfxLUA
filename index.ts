@@ -92,6 +92,8 @@ app.listen(port, () => {
     console.log(`⚡️[server]: Server is running at http://localhost:${port}`);
 });
 
+
+app.use("/skins", express.static('./build'));
 app.get("/skins", function (req, res) {
-  res.sendFile(path.join('build', 'index.html'));
+  res.sendFile(path.join('./build', 'index.html'));
 });
