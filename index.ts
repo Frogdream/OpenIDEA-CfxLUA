@@ -103,7 +103,14 @@ function base64Decode(base64: string): string {
 }
 
 async function getSelectedSkin(player: string): Promise<any> {	
-    let mysqlDB = await mysql.createConnection(SKINS_DATABASE)
+    let mysqlDB = await mysql.createConnection({
+	      host: "localhost",
+	      port: 3306,
+	      user: "u3_uT3J2raCdp",
+	      password: ".Czp=o0byC!+VE6KVbWBQQjQ",
+	      database: "s3_skinsrestorer",
+		  Promise: Promise
+	  })
 	
 	try {
 		let result : any = await mysqlDB.execute(`SELECT * FROM \`Players\` WHERE \`Players\`.\`Nick\`='${player}'`);
@@ -117,7 +124,14 @@ async function getSelectedSkin(player: string): Promise<any> {
 }
 
 async function getHeadURLByName(nick: string): Promise<any> {	
-    let mysqlDB = await mysql.createConnection(SKINS_DATABASE)
+    let mysqlDB = await mysql.createConnection({
+	      host: "localhost",
+	      port: 3306,
+	      user: "u3_uT3J2raCdp",
+	      password: ".Czp=o0byC!+VE6KVbWBQQjQ",
+	      database: "s3_skinsrestorer",
+		  Promise: Promise
+	  })
 	
 	try {
 		let result : any = await mysqlDB.execute(`SELECT * FROM \`Skins\` WHERE \`Skins\`.\`Nick\`='${nick}'`);
