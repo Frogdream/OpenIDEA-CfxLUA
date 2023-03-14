@@ -10,6 +10,18 @@
 <body style="margin: 0;">
 
 	<canvas id="skin_container"></canvas>
+	<div id="button" style="
+    top: 0px;
+    position: absolute;
+    left: 0px;
+    margin: 5px;
+    background-color: rgba(0,0,0, 0.1);
+    padding: 5px;
+    border-width: 2px;
+    border-style: solid;
+    border-color: rgba(0,0,0, 0.1);
+    border-radius: 4px;
+">Без анимации</div>
 	</footer>
 
 	<script src="./script.js"></script>
@@ -22,20 +34,25 @@
 		};
 
 		let skinViewer;
-
+		let currAnimation = 0
+		let button = document.getElementByID("button")
+		button.addEventListener("click", => {
+						currAnimation++
+						if (currAnimation >2) currAnimation = 0
+						skinViewer.animation = availableAnimations[Object.keys(availableAnimations)[currAnimation]]
+						skinViewer.animation.speed = 0.5;
+						button.innerHTML = ["Без анимации", "Ходьба", "Бег"]
+					})
 		function initializeViewer() {
 			skinViewer = new skinview3d.SkinViewer({
 				canvas: document.getElementById("skin_container")
 			});
 
-			skinViewer.width = window
-			skinViewer.height = document.getElementById("canvas_height").value;
+			skinViewer.width = window.innerWidth
+			skinViewer.height = window.innerHeight
 			skinViewer.fov = 90
-			skinViewer.zoom = document.getElementById("zoom").value;
-			skinViewer.globalLight.intensity = document.getElementById("global_light").value;
-			skinViewer.cameraLight.intensity = document.getElementById("camera_light").value;
-			skinViewer.autoRotate = document.getElementById("auto_rotate").checked;
-			skinViewer.autoRotateSpeed = document.getElementById("auto_rotate_speed").value;
+			skinViewer.globalLight.intensity = 0.4
+			skinViewer.cameraLight.intensity = 0.6
 			skinViewer.controls.enableRotate = true
 			skinViewer.controls.enableZoom = true
 			skinViewer.animation = availableAnimations.idle
