@@ -97,3 +97,40 @@ app.use("/skins", express.static('./build'));
 app.get("/skins", function (req, res) {
   res.sendFile(path.join('./build', 'index.html'));
 });
+
+function base64Decode(base64: string): string {
+    return Buffer.from(base64, 'base64').toString('utf-8');
+}
+
+async function getSelectedSkin(player: string): Promise<any> {	
+    let mysqlDB = await mysql.createConnection(SKINS_DATABASE)
+	
+	try {
+		let result : any = await mysqlDB.execute(`SELECT * FROM \`Players\` WHERE \`Players\`.\`Nick\`='${player}'`);
+		if (!result[0][0]) return player;
+		return result[0][0]["Skin"]
+	} catch (e) {
+		Logger.error(e);
+	} finally {
+		await mysqlDB.end();
+	}
+}
+
+async function getHeadURLByName(nick: string): Promise<any> {	
+    let mysqlDB = await mysql.createConnection(SKINS_DATABASE)
+	
+	try {
+		let result : any = await mysqlDB.execute(`SELECT * FROM \`Skins\` WHERE \`Skins\`.\`Nick\`='${nick}'`);
+		if (!result[0][0]) return `https://minotar.net/skin/${nick}`;
+		return JSON.parse(base64Decode(result[0][0]["Value"])).textures.SKIN.url
+	} catch (e) {
+		Logger.error(e);
+	} finally {
+		await mysqlDB.end();
+	}
+}
+import mysql from "mysql2/promise"
+app.get("/getTextureURL/:player", async(req, res) => {
+    let skin = await getHeadURLByName(req.params.player.replace(".png", ""))
+    res.send(skin)
+})
