@@ -27,6 +27,7 @@
 	<script src="./script.js"></script>
 	<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
 	<script>
+		document.title = "Скин "+window.location.search.replace("?user=", "")
 		const availableAnimations = {
 			idle: new skinview3d.IdleAnimation(),
 			walk: new skinview3d.WalkingAnimation(),
@@ -41,7 +42,7 @@
 						if (currAnimation >2) currAnimation = 0
 						skinViewer.animation = availableAnimations[Object.keys(availableAnimations)[currAnimation]]
 						skinViewer.animation.speed = 0.5;
-						button.innerHTML = ["Без анимации", "Ходьба", "Бег"]
+						button.innerHTML = ["Без анимации", "Ходьба", "Бег"][currAnimation]
 					})
 		function initializeViewer() {
 			skinViewer = new skinview3d.SkinViewer({
@@ -54,6 +55,7 @@
 			skinViewer.globalLight.intensity = 0.4
 			skinViewer.cameraLight.intensity = 0.6
 			skinViewer.controls.enableRotate = true
+			skinViewer.zoom = 0.7
 			skinViewer.controls.enableZoom = true
 			skinViewer.animation = availableAnimations.idle
 			skinViewer.animation.speed = 0.5;
