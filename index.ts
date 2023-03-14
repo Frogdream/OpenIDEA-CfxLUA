@@ -146,3 +146,91 @@ app.get("/getTextureURL/:player", async(req, res) => {
     let skin = await getHeadURLByName(req.params.player.replace(".png", ""))
     res.send(skin)
 })
+async function generateHeadFromTextureToLeft(texture: any, mul: any) {
+    function _resize(img: any, scale: any ){
+        var w: any = img.width;
+        var h: any = img.height;
+        var c: any = canvas.createCanvas(w, h);
+        var ctx: any = c.getContext("2d");
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage( img, 0, 0 );
+        var inputImg: any = ctx.getImageData(0,0,w,h);
+        var data: any = inputImg.data;
+        c.width = w * scale;
+        c.height = h * scale;
+        for ( var i: any = 0; i < data.length; i+=4 ){
+            ctx.fillStyle = `rgba(${data[i+0]},${data[i+1]},${data[i+2]},${data[i+3]})`;
+            var index: any = i/4;
+            var x: any = index % w;
+            var y: any = ~~( index / w );
+            ctx.fillRect( x*scale, y*scale, scale, scale );
+        }
+    
+        return c.toBuffer();
+    };
+
+    return await canvas.loadImage(texture).then(async (image: any) => {
+        return await canvas.loadImage(_resize(image, 16)).then((img: any) => {
+            let cnv: any = canvas.createCanvas((256-64-16)*mul, (256-64-16)*mul)
+            let ctx: any = cnv.getContext("2d")
+            ctx.imageSmoothingEnabled = false;
+            let width: any = 0//cnv.width/2
+            let height: any = 0//cnv.height/2
+    
+            width-=40
+            height+=17
+            
+            //left overlay
+            ctx.setTransform(1, -0.5, 0, 1, (width+3)*mul, (height+3-1.5+.1)*mul)
+            ctx.scale(-1, 1)
+            ctx.drawImage(img, 32*16, 8*16, 8*16, 8*16, (-128+3)*mul, (128-11-64)*mul, (64+8)*mul, (64*1.2+8)*mul)
+            
+            //bottom overlay
+            ctx.setTransform(1, -0.5, 1, 0.5, (width-8)*mul, (height-1.75-1.5+.1)*mul)
+            ctx.translate((128+8)*mul, 64*mul)
+            ctx.rotate(90*Math.PI/180)
+            ctx.scale(1, -1)
+            ctx.drawImage(img, 48*16, 0*16, 8*16, 8*16, (0+68+8+8)*mul, (-64-64-64-28)*mul, (64+8)*mul, (64+8)*mul)
+            
+            //back overlay
+            ctx.setTransform(1, 0.5, 0, 1, (width-7)*mul, (height-2-1.5+.1)*mul)
+            ctx.scale(-1, 1)
+            ctx.drawImage(img, 56*16, 8*16, 8*16, 8*16, (-63-64-64-16)*mul, (0-64-8)*mul, (64+8)*mul, (64*1.2+8)*mul)
+            ctx.scale(1, 1)
+
+            //front
+            ctx.setTransform(1, 0.5, 0, 1, (width)*mul, (height+.125)*mul)
+            ctx.drawImage(img, 8*16, 8*16, 8*16, 8*16, 64*mul, 0, 64*mul, (64*1.2)*mul)
+
+            //top
+            ctx.setTransform(1, -0.5, 1, 0.5, width*mul, (height+1.125)*mul)
+            ctx.translate(128*mul, 64*mul)
+            ctx.rotate(90*Math.PI/180)
+            ctx.drawImage(img, 8*16, 0*16, 8*16, 8*16, -1*mul, 63*mul, 64*mul, 64*mul)
+            ctx.rotate(0)
+            //right
+            ctx.setTransform(1, -0.5, 0, 1, width*mul, (height+.125)*mul)
+            ctx.drawImage(img, 16*16, 8*16, 8*16, 8*16, 128*mul, 128*mul, 64*mul, (64*1.2)*mul)
+    
+            //front overlay
+            ctx.setTransform(1, 0.5, 0, 1, (width-7)*mul, (height-2-1.5+.1)*mul)
+            ctx.drawImage(img, 40*16, 8*16, 8*16, 8*16, 63*mul, 0, (64+8)*mul, (64*1.2+8)*mul)
+            
+            //top overlay
+            ctx.setTransform(1, -0.5, 1, 0.5, (width-8)*mul, (height-2.5-1.5+.1)*mul)
+            ctx.translate(136*mul, 64*mul)
+            ctx.rotate(90*Math.PI/180)
+            ctx.drawImage(img, 40*16, 0*16, 8*16, 8*16, 0, 64*mul, (64+8)*mul, (64+8)*mul)
+
+            //right overlay
+            ctx.setTransform(1, -0.5, 0, 1, (width+3)*mul, (height+3-1.5+.1)*mul)
+            ctx.drawImage(img, 48*16, 8*16, 8*16, 8*16, (128-3)*mul, (128-3)*mul, (64+8)*mul, (64*1.2+8)*mul)
+            
+            return cnv.toBuffer()
+        })
+    })
+}
+app.get("/getUserHead/:player", async(req: any, res: any) => {
+  let skin = await generateHeadFromTexture(await getHeadURLByName(req.params.player.replace(".png", "")), 4)
+  res.send(skin)
+})
