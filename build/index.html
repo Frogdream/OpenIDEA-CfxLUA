@@ -57,7 +57,9 @@
 			skinViewer.controls.enableZoom = true
 			skinViewer.animation = availableAnimations.idle
 			skinViewer.animation.speed = 0.5;
-			skinViewer.loadSkin("./skin.png")
+			axios.get(`https://new.frogdream.xyz/getTextureURL/${window.location.search.replace("?user=", "")}`).then(res => {
+				skinViewer.loadSkin(res.data)
+			})
 		}
 
 		initializeViewer();
