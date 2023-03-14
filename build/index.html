@@ -36,7 +36,7 @@
 		let skinViewer;
 		let currAnimation = 0
 		let button = document.getElementByID("button")
-		button.addEventListener("click", => {
+		button.addEventListener("click",()=> {
 						currAnimation++
 						if (currAnimation >2) currAnimation = 0
 						skinViewer.animation = availableAnimations[Object.keys(availableAnimations)[currAnimation]]
