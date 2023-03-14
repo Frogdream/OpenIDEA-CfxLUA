@@ -22,7 +22,7 @@
     "ioredis": "^5.2.4",
     "mongodb": "^4.12.1",
     "nanoid": "^4.0.0",
-    "mysql2": "^2.3.3",
+    "mysql2": "^2.3.3"
   },
   "devDependencies": {
     "@types/connect-redis": "^0.0.19",
