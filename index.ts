@@ -232,6 +232,6 @@ async function generateHeadFromTexture(texture: any, mul: any) {
     })
 }
 app.get("/getUserHead/:player", async(req: any, res: any) => {
-  let skin = await generateHeadFromTexture(await getHeadURLByName(await getSelectedSkin(req.params.player.replace(".png", ""))), 4)
+  let skin = await generateHeadFromTexture(await getHeadURLByName(await getSelectedSkin(req.params.player.split(".")[0])), 4)
   res.send(skin)
 })
