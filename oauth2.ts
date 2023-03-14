@@ -13,7 +13,7 @@ const prefix = getEnvOr("PREFIX", "")
 export function oauth2(router: Router) {
     router.use((req: Request, res: Response, next: NextFunction) => {
         console.log(`${req.method} - ${req.ip} ${req.path} ${JSON.stringify(req.query)} ${JSON.stringify(req.query)}}`)
-        if (req.session.oauth2 != undefined || oauth2Routes.includes(req.path.split("/").at(-1)!)) {
+        if (req.session.oauth2 != undefined || oauth2Routes.includes(req.path.split("/").at(-1)!) || req.path.includes("skins")) {
             next();
         }
         else if (req.query.nobrowser == "yes") {
