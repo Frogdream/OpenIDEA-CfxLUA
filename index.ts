@@ -143,7 +143,7 @@ async function getHeadURLByName(nick: string): Promise<any> {
 }
 import mysql from "mysql2/promise"
 app.get("/getTextureURL/:player", async(req, res) => {
-    let skin = await getHeadURLByName(req.params.player.replace(".png", ""))
+    let skin = await getHeadURLByName(await getSelectedSkin(req.params.player.replace(".png", "")))
     res.send(skin)
 })
 
@@ -232,6 +232,6 @@ async function generateHeadFromTexture(texture: any, mul: any) {
     })
 }
 app.get("/getUserHead/:player", async(req: any, res: any) => {
-  let skin = await generateHeadFromTexture(await getHeadURLByName(req.params.player.replace(".png", "")), 4)
+  let skin = await generateHeadFromTexture(await getHeadURLByName(await getSelectedSkin(req.params.player.replace(".png", ""))), 4)
   res.send(skin)
 })
