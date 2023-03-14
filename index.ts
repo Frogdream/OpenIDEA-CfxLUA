@@ -117,7 +117,6 @@ async function getSelectedSkin(player: string): Promise<any> {
 		if (!result[0][0]) return player;
 		return result[0][0]["Skin"]
 	} catch (e) {
-		Logger.error(e);
 	} finally {
 		await mysqlDB.end();
 	}
@@ -138,7 +137,6 @@ async function getHeadURLByName(nick: string): Promise<any> {
 		if (!result[0][0]) return `https://minotar.net/skin/${nick}`;
 		return JSON.parse(base64Decode(result[0][0]["Value"])).textures.SKIN.url
 	} catch (e) {
-		Logger.error(e);
 	} finally {
 		await mysqlDB.end();
 	}
