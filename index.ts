@@ -146,7 +146,10 @@ app.get("/getTextureURL/:player", async(req, res) => {
     let skin = await getHeadURLByName(req.params.player.replace(".png", ""))
     res.send(skin)
 })
-async function generateHeadFromTextureToLeft(texture: any, mul: any) {
+
+import * as canvas from "canvas"
+
+async function generateHeadFromTexture(texture: any, mul: any) {
     function _resize(img: any, scale: any ){
         var w: any = img.width;
         var h: any = img.height;
@@ -179,52 +182,50 @@ async function generateHeadFromTextureToLeft(texture: any, mul: any) {
     
             width-=40
             height+=17
-            
+            // left 56*16, 8*16, 8*16, 8*16
+			// right 40*16, 8*16, 8*16, 8*16
+			// front 32*16, 8*16, 8*16, 8*16
+			// back 48*16, 8*16, 8*16, 8*16
+
             //left overlay
             ctx.setTransform(1, -0.5, 0, 1, (width+3)*mul, (height+3-1.5+.1)*mul)
             ctx.scale(-1, 1)
-            ctx.drawImage(img, 32*16, 8*16, 8*16, 8*16, (-128+3)*mul, (128-11-64)*mul, (64+8)*mul, (64*1.2+8)*mul)
+            ctx.drawImage(img, 56*16, 8*16, 8*16, 8*16, (-128+3)*mul, (128-11-64)*mul, (64+8)*mul, (64*1.2+8)*mul)
             
             //bottom overlay
             ctx.setTransform(1, -0.5, 1, 0.5, (width-8)*mul, (height-1.75-1.5+.1)*mul)
-            ctx.translate((128+8)*mul, 64*mul)
-            ctx.rotate(90*Math.PI/180)
             ctx.scale(1, -1)
             ctx.drawImage(img, 48*16, 0*16, 8*16, 8*16, (0+68+8+8)*mul, (-64-64-64-28)*mul, (64+8)*mul, (64+8)*mul)
             
             //back overlay
             ctx.setTransform(1, 0.5, 0, 1, (width-7)*mul, (height-2-1.5+.1)*mul)
             ctx.scale(-1, 1)
-            ctx.drawImage(img, 56*16, 8*16, 8*16, 8*16, (-63-64-64-16)*mul, (0-64-8)*mul, (64+8)*mul, (64*1.2+8)*mul)
+            ctx.drawImage(img, 48*16, 8*16, 8*16, 8*16, (-63-64-64-16)*mul, (0-64-8)*mul, (64+8)*mul, (64*1.2+8)*mul)
             ctx.scale(1, 1)
 
             //front
             ctx.setTransform(1, 0.5, 0, 1, (width)*mul, (height+.125)*mul)
-            ctx.drawImage(img, 8*16, 8*16, 8*16, 8*16, 64*mul, 0, 64*mul, (64*1.2)*mul)
+            ctx.drawImage(img, 0*16, 8*16, 8*16, 8*16, 64*mul, 0, 64*mul, (64*1.2)*mul)
 
             //top
             ctx.setTransform(1, -0.5, 1, 0.5, width*mul, (height+1.125)*mul)
-            ctx.translate(128*mul, 64*mul)
-            ctx.rotate(90*Math.PI/180)
-            ctx.drawImage(img, 8*16, 0*16, 8*16, 8*16, -1*mul, 63*mul, 64*mul, 64*mul)
+            ctx.drawImage(img, 8*16, 0*16, 8*16, 8*16, 1*mul, 63*mul, 64*mul, 64*mul)
             ctx.rotate(0)
             //right
             ctx.setTransform(1, -0.5, 0, 1, width*mul, (height+.125)*mul)
-            ctx.drawImage(img, 16*16, 8*16, 8*16, 8*16, 128*mul, 128*mul, 64*mul, (64*1.2)*mul)
+            ctx.drawImage(img, 8*16, 8*16, 8*16, 8*16, 128*mul, 128*mul, 64*mul, (64*1.2)*mul)
     
             //front overlay
             ctx.setTransform(1, 0.5, 0, 1, (width-7)*mul, (height-2-1.5+.1)*mul)
-            ctx.drawImage(img, 40*16, 8*16, 8*16, 8*16, 63*mul, 0, (64+8)*mul, (64*1.2+8)*mul)
+            ctx.drawImage(img, 32*16, 8*16, 8*16, 8*16, 63*mul, 0, (64+8)*mul, (64*1.2+8)*mul)
             
             //top overlay
             ctx.setTransform(1, -0.5, 1, 0.5, (width-8)*mul, (height-2.5-1.5+.1)*mul)
-            ctx.translate(136*mul, 64*mul)
-            ctx.rotate(90*Math.PI/180)
             ctx.drawImage(img, 40*16, 0*16, 8*16, 8*16, 0, 64*mul, (64+8)*mul, (64+8)*mul)
 
             //right overlay
             ctx.setTransform(1, -0.5, 0, 1, (width+3)*mul, (height+3-1.5+.1)*mul)
-            ctx.drawImage(img, 48*16, 8*16, 8*16, 8*16, (128-3)*mul, (128-3)*mul, (64+8)*mul, (64*1.2+8)*mul)
+            ctx.drawImage(img, 40*16, 8*16, 8*16, 8*16, (128-3)*mul, (128-3)*mul, (64+8)*mul, (64*1.2+8)*mul)
             
             return cnv.toBuffer()
         })
