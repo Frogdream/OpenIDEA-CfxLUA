@@ -7,6 +7,7 @@ import { oauth2 } from './oauth2.js';
 import { getEnvOr } from './utils.js';
 import Redis from 'ioredis';
 import { configureAuth } from './auth.js';
+import { rps } from './rps.js';
 import path from "path"
 
 
