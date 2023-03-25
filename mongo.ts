@@ -11,12 +11,20 @@ export interface Player {
     isBanned: boolean,
     reason: string | null
 }
+export interface RpUsers {
+    id: string // DiscordID
+    count: number // Count of RP's
+    banned: boolean
+}
+
 export let players: Collection<Player>;
+export let rpUsers: Collection<RpUsers>;
 
 export async function init() {
     await mongo.connect()
     const db = mongo.db("flamingo")
     players = db.collection<Player>("players")
+    players = db.collection<RpUsers>("rpusers")
 
     return "Successfully connected to MongoDB"
 }
