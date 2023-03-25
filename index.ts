@@ -235,3 +235,10 @@ app.get("/getUserHead/:player", async(req: any, res: any) => {
   let skin = await generateHeadFromTexture(await getHeadURLByName(await getSelectedSkin(req.params.player.split(".")[0])), 4)
   res.send(skin)
 })
+
+app.use((req: any, res: any, next: any) => {
+    res.append('Access-Control-Allow-Origin', ['*']);
+    res.append('Access-Control-Allow-Methods', '*');
+    res.append('Access-Control-Allow-Headers', '*');
+    next();
+});
