@@ -23,6 +23,7 @@
     "mongodb": "^4.12.1",
     "nanoid": "^4.0.0",
     "mysql2": "^2.3.3",
+    "crypto-js": "^4.1.1",
     "canvas": "^2.11.0"
   },
   "devDependencies": {
