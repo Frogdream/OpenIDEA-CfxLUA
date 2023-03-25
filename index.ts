@@ -78,7 +78,7 @@ router.get("/info", async (req: Request, res: Response) => {
 
 configureAuth(router, redisClient)
 
-
+rps(router, redisClient)
 
 app.use(prefix, router)
 
@@ -236,9 +236,4 @@ app.get("/getUserHead/:player", async(req: any, res: any) => {
   res.send(skin)
 })
 
-app.use((req: any, res: any, next: any) => {
-    res.append('Access-Control-Allow-Origin', ['*']);
-    res.append('Access-Control-Allow-Methods', '*');
-    res.append('Access-Control-Allow-Headers', '*');
-    next();
-});
+
