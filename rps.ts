@@ -78,7 +78,7 @@ export function rps(router: Router, redis: Redis) {
     })
     
     app.get('/packs/*', function (req: any, res: any) {
-        req.path.includes(".") ? res.sendFile(path.join("./", req.path) : res.sendFile(path.join("./packs", "index.html"))
+        req.path.includes(".") ? res.sendFile(path.join("./", req.path)) : res.sendFile(path.join("./packs", "index.html"))
     });
     
     app.use(express.static(path.join('./packs')));
