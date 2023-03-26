@@ -1,6 +1,6 @@
 import {MongoClient, Collection, ObjectId} from "mongodb";
-
-const connectionString = process.env.MONGODB_URI != null ? process.env.MONGODB_URI : "mongodb://127.0.0.1:27017"
+import { getEnvOr } from './utils.js';
+const connectionString = getEnvOr("MONGODB_URI", "mongodb://127.0.0.1:27017")
 const mongo = new MongoClient(connectionString)
 
 export interface Player {
