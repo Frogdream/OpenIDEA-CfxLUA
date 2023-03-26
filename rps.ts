@@ -76,4 +76,10 @@ export function rps(router: Router, redis: Redis) {
         if (!pack) res.sendStatus(404)
         res.send({ finished: pack.downloadedSize == pack.size })
     })
+    
+    app.get('/packs/*', function (req, res) {
+        req.path.includes(".") ? res.sendFile(path.join("./", req.path) : res.sendFile(path.join("./packs", "index.html"))
+    });
+    
+    app.use(express.static(path.join('./packs')));
 }
