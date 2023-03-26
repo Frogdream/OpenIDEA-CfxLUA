@@ -1,0 +1,85 @@
+import { Router, Request, Response } from "express";
+import Redis from "ioredis";
+import { players, rpUsers, resourcePacks } from "./mongo.js"
+import codes from "./coodes.js"
+import fs from "fs"
+import Crypto from 'crypto-js';
+
+export function rps(router: Router, redis: Redis) {
+    function write(data: any, file: any) {
+        fs.appendFile(file, data, (e: any) => {
+            if (e) {
+                fs.writeFile(file, data, (err: any) => {
+                    if (err) console.log(err)
+                })
+            }
+        });
+    }
+    
+    router.get("/rp", async(req: any, res: any) => {
+        let user: any = await players.findOne({ discordId: req.session.discordId })
+        if (user.banned) return res.redirect("/packs/error?errno=1")
+        
+        let rpUser = rpUsers.findOne({ id: user.discordId })
+        if (!rpUser) {
+            rpUsers.insertOne({ _id: user.discordId, count: 1, banned: false})
+            resourcePacks.count({}, (err: any, num: any) => {
+                res.redirect("/packs/upload?code="+codes[num])
+                resourcePacks.insertOne({
+                    _id: codes[num],
+                    userId: user.discordId,
+                    size: null,
+                    downloadedSize: 0
+                })
+            })
+        } else {
+            if (rpUser.banned) return res.redirect("/packs/error?errno=1")
+            rpUsers.insertOne({ _id: rpUser.discordId, count: rpUser.count+1, banned: rpUser.banned})
+            resourcePacks.count({}, (err: any, num: any) => {
+                res.redirect("/packs/upload?code="+codes[num])
+                resourcePacks.insertOne({
+                    _id: codes[num],
+                    userId: user.discordId,
+                    size: null,
+                    downloadedSize: 0
+                })
+            })
+        }
+    })
+    
+    router.post("/sendPackChunk", async(req: any, res: any) => {
+        let pack: any = await resourcePacks.findOne({ id: req.body.code })
+        
+        if (!pack) return res.sendStatus(404)
+        if (req.session.discordId != pack.userId) return res.sendStatus(401)
+        
+        let chunk: any = req.body.chunk
+        if(Crypto.MD5(chunk).toString() != req.body.hash) return res.send({"message": "corrupted"})
+    
+        let buffer: any = Buffer.of(...chunk)
+    
+        write(buffer, "./packs/"+req.body.code+".zip")
+        pack.downloadedSize+=buffer.length
+    
+        if (pack.size == pack.downloadedSize) return res.send({"message": "done"})
+        res.send({"message": "next"})
+    })
+    
+    router.get("/getPack/:code", async(req: any, res: any) => {
+        if (!(await resourcePacks.findOne({ _id: req.params.code }))) res.sendStatus(404)
+        res.sendFile("./packs/"+req.params.code+".zip")
+    })
+    
+    router.get("/getPackData/:code", async(req: any, res: any) => {
+        let pack = await resourcePacks.findOne({ _id: req.params.code })
+        
+        if (!pack) res.sendStatus(404)
+        res.send({ finished: pack.downloadedSize == pack.size })
+    })
+    
+    app.get('/packs/*', function (req: any, res: any) {
+        req.path.includes(".") ? res.sendFile(path.join("./", req.path) : res.sendFile(path.join("./packs", "index.html"))
+    });
+    
+    app.use(express.static(path.join('./packs')));
+}
