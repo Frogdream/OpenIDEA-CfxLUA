@@ -4,6 +4,7 @@ import { players, rpUsers, resourcePacks } from "./mongo.js"
 import codes from "./coodes.js"
 import fs from "fs"
 import Crypto from 'crypto-js';
+import path from "path"
 
 export function rps(router: Router, redis: Redis) {
     function write(data: any, file: any) {
@@ -77,9 +78,7 @@ export function rps(router: Router, redis: Redis) {
         res.send({ finished: pack.downloadedSize == pack.size })
     })
     
-    app.get('/packs/*', function (req: any, res: any) {
+    router.get('/packs/*', function (req: any, res: any) {
         req.path.includes(".") ? res.sendFile(path.join("./", req.path)) : res.sendFile(path.join("./packs", "index.html"))
     });
-    
-    app.use(express.static(path.join('./packs')));
 }
