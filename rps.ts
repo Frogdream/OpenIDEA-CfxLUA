@@ -59,7 +59,7 @@ export function rps(router: Router, redis: Redis) {
     
         let buffer: any = Buffer.of(...chunk)
     
-        write(buffer, "./packs/"+req.body.code+".zip")
+        write(buffer, "./packs/zip/"+req.body.code+".zip")
         pack.downloadedSize+=buffer.length
     
         if (pack.size == pack.downloadedSize) return res.send({"message": "done"})
