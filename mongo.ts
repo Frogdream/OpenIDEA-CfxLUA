@@ -26,7 +26,7 @@ export interface ResourcePack {
 
 export let players: Collection<Player>;
 export let rpUsers: Collection<RpUser>;
-export let resourcepacks: Collection<ResourcePack>;
+export let resourcePacks: Collection<ResourcePack>;
 
 export async function init() {
     await mongo.connect()
