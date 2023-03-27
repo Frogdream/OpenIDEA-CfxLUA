@@ -12,16 +12,16 @@ export interface Player {
     reason: string | null
 }
 export interface RpUser {
-    _id: string // DiscordID
-    count: number // Count of RP's
-    banned: boolean
+    _id: string, // DiscordID
+    count: number, // Count of RP's
+    banned: boolean,
 }
 
 export interface ResourcePack {
-    _id: string // code
-    userId: string // Author id
-    size: number 
-    downloadedSize: number // Saved size
+    _id: string, // code
+    userId: string, // Author id
+    size: number | null, 
+    downloadedSize: number, // Saved size
 }
 
 export let players: Collection<Player>;
