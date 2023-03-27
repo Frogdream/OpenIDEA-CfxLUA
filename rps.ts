@@ -4,6 +4,7 @@ import { players, rpUsers, resourcePacks } from "./mongo.js"
 import codes from "./coodes.js"
 import fs from "fs"
 import Crypto from 'crypto-js';
+import path from "path"
 
 export function rps(router: Router, redis: Redis) {
     function write(data: any, file: any) {
@@ -20,7 +21,7 @@ export function rps(router: Router, redis: Redis) {
         let user: any = await players.findOne({ discordId: req.session.discordId })
         if (user.banned) return res.redirect("/packs/error?errno=1")
         
-        let rpUser = rpUsers.findOne({ id: user.discordId })
+        let rpUser = await rpUsers.findOne({ id: user.discordId })
         if (!rpUser) {
             rpUsers.insertOne({ _id: user.discordId, count: 1, banned: false})
             resourcePacks.count({}, (err: any, num: any) => {
@@ -77,9 +78,7 @@ export function rps(router: Router, redis: Redis) {
         res.send({ finished: pack.downloadedSize == pack.size })
     })
     
-    app.get('/packs/*', function (req: any, res: any) {
+    router.get('/packs/*', function (req: any, res: any) {
         req.path.includes(".") ? res.sendFile(path.join("./", req.path)) : res.sendFile(path.join("./packs", "index.html"))
     });
-    
-    app.use(express.static(path.join('./packs')));
 }
