@@ -35,6 +35,7 @@ export function rps(router: Router, redis: Redis) {
             })
         } else {
             if (rpUser.banned) return res.redirect("/packs/error?errno=1")
+            if (rpUser.count >9) return res.redirect("/packs/error?errno=2")
             rpUsers.insertOne({ _id: user.discordId, count: rpUser.count+1, banned: rpUser.banned})
             resourcePacks.count({}, (err: any, num: any) => {
                 res.redirect("/packs/upload?code="+codes[num])
