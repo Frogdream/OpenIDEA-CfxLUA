@@ -12,13 +12,13 @@ export interface Player {
     reason: string | null
 }
 export interface RpUser {
-    _id: string, // DiscordID
+    _id: any, // DiscordID
     count: number, // Count of RP's
     banned: boolean,
 }
 
 export interface ResourcePack {
-    _id: string, // code
+    _id: any, // code
     userId: string, // Author id
     size: number | null, 
     downloadedSize: number, // Saved size
