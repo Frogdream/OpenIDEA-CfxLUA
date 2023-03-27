@@ -68,7 +68,7 @@ export function rps(router: Router, redis: Redis) {
     
     router.get("/getPack/:code", async(req: any, res: any) => {
         if (!(await resourcePacks.findOne({ _id: req.params.code }))) res.sendStatus(404)
-        res.sendFile("./packs/"+req.params.code+".zip")
+        res.sendFile("./packs/zip/"+req.params.code+".zip")
     })
     
     router.get("/getPackData/:code", async(req: any, res: any) => {
