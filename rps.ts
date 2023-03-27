@@ -79,6 +79,6 @@ export function rps(router: Router, redis: Redis) {
     })
     
     router.get('/packs/*', function (req: any, res: any) {
-        req.path.includes(".") ? res.sendFile(path.join("./", req.path)) : res.sendFile(path.join("./packs", "index.html"))
+        req.path.includes(".") ? res.sendFile(path.join("/frogdream-api", req.path)) : res.sendFile(path.join("/frogdream-api", "packs", "index.html"))
     });
 }
