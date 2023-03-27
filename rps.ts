@@ -1,7 +1,7 @@
 import { Router, Request, Response } from "express";
 import Redis from "ioredis";
 import { players, rpUsers, resourcePacks } from "./mongo.js"
-import codes from "./coodes.js"
+import codes from "./codes.js"
 import fs from "fs"
 import Crypto from 'crypto-js';
 import path from "path"
@@ -35,7 +35,7 @@ export function rps(router: Router, redis: Redis) {
             })
         } else {
             if (rpUser.banned) return res.redirect("/packs/error?errno=1")
-            rpUsers.insertOne({ _id: rpUser.discordId, count: rpUser.count+1, banned: rpUser.banned})
+            rpUsers.insertOne({ _id: user.discordId, count: rpUser.count+1, banned: rpUser.banned})
             resourcePacks.count({}, (err: any, num: any) => {
                 res.redirect("/packs/upload?code="+codes[num])
                 resourcePacks.insertOne({
@@ -74,7 +74,7 @@ export function rps(router: Router, redis: Redis) {
     router.get("/getPackData/:code", async(req: any, res: any) => {
         let pack = await resourcePacks.findOne({ _id: req.params.code })
         
-        if (!pack) res.sendStatus(404)
+        if (!pack) return res.sendStatus(404)
         res.send({ finished: pack.downloadedSize == pack.size })
     })
     
