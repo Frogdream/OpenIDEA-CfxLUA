@@ -18,7 +18,7 @@ export interface RpUser {
 }
 
 export interface ResourcePack {
-    _id: any, // code
+    _id: string, // code
     userId: string, // Author id
     size: number | null, 
     downloadedSize: number, // Saved size
