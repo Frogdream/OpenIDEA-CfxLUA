@@ -56,7 +56,7 @@ export function rps(router: Router, redis: Redis) {
         
         if (!pack) return res.sendStatus(404)
         if (req.session.discordID != pack.userId) return res.sendStatus(401)
-        return res.send(typeof chunk)
+        return res.send(typeof req.body.chunk)
         let chunk: any = JSON.stringify(req.body.chunk)
         if(Crypto.MD5(chunk).toString() != req.body.hash) {
             resourcePacks.deleteOne(pack)
