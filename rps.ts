@@ -30,20 +30,22 @@ export function rps(router: Router, redis: Redis) {
                     _id: codes[num].toString(),
                     userId: user.discordID,
                     size: null,
-                    downloadedSize: 0
+                    downloadedSize: 0,
+                    signPlaced: false
                 })
             })
         } else {
             if (rpUser.banned) return res.redirect("/packs/error?errno=1")
             if (rpUser.count >9) return res.redirect("/packs/error?errno=2")
-            rpUsers.insertOne({ _id: user.discordID, count: rpUser.count+1, banned: rpUser.banned})
+            rpUsers.updateOne(rpUser, { _id: user.discordID, count: rpUser.count+1, banned: rpUser.banned})
             resourcePacks.count({}, (err: any, num: any) => {
                 res.redirect("/packs/upload?code="+codes[num])
                 resourcePacks.insertOne({
                     _id: codes[num].toString(),
                     userId: user.discordID,
                     size: null,
-                    downloadedSize: 0
+                    downloadedSize: 0,
+                    signPlaced: false
                 })
             })
         }
