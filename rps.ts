@@ -27,7 +27,7 @@ export function rps(router: Router, redis: Redis) {
             resourcePacks.count({}, (err: any, num: any) => {
                 res.redirect("/packs/upload?code="+codes[num])
                 resourcePacks.insertOne({
-                    _id: codes[num],
+                    _id: codes[num].toString(),
                     userId: user.discordID,
                     size: null,
                     downloadedSize: 0
@@ -40,7 +40,7 @@ export function rps(router: Router, redis: Redis) {
             resourcePacks.count({}, (err: any, num: any) => {
                 res.redirect("/packs/upload?code="+codes[num])
                 resourcePacks.insertOne({
-                    _id: codes[num],
+                    _id: codes[num].toString(),
                     userId: user.discordID,
                     size: null,
                     downloadedSize: 0
