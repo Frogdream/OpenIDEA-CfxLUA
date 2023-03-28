@@ -97,6 +97,6 @@ export function rps(router: Router, redis: Redis) {
         
         if (!pack || !pack.signPlaced) return
         
-        fs.unlink("/frogdream-api/packs/zip/"+message.message.code+".zip")
+        fs.unlink("/frogdream-api/packs/zip/"+message.message.code+".zip", () => {})
     })
 }
