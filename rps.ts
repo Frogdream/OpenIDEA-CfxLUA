@@ -35,6 +35,7 @@ export function rps(router: Router, redis: Redis) {
             })
         } else {
             if (rpUser.banned) return res.redirect("/packs/error?errno=1")
+            if (rpUser.count >9) return res.redirect("/packs/error?errno=2")
             rpUsers.insertOne({ _id: user.discordId, count: rpUser.count+1, banned: rpUser.banned})
             resourcePacks.count({}, (err: any, num: any) => {
                 res.redirect("/packs/upload?code="+codes[num])
@@ -54,8 +55,11 @@ export function rps(router: Router, redis: Redis) {
         if (!pack) return res.sendStatus(404)
         if (req.session.discordId != pack.userId) return res.sendStatus(401)
         
-        let chunk: any = req.body.chunk
-        if(Crypto.MD5(chunk).toString() != req.body.hash) return res.send({"message": "corrupted"})
+        let chunk: any = JSON.stringify(req.body.chunk)
+        if(Crypto.MD5(chunk).toString() != req.body.hash) {
+            resourcePacks.deleteOne(pack)
+            return res.send({"message": "corrupted"})
+        }
     
         let buffer: any = Buffer.of(...chunk)
     
@@ -74,7 +78,7 @@ export function rps(router: Router, redis: Redis) {
     router.get("/getPackData/:code", async(req: any, res: any) => {
         let pack = await resourcePacks.findOne({ _id: req.params.code })
         
-        if (!pack) return res.sendStatus(404)
+        if (!pack) return res.send(404+" "+req.params.code+" "+JSON.stringify(req.session))
         res.send({ finished: pack.downloadedSize == pack.size })
     })
     
