@@ -21,14 +21,14 @@ export function rps(router: Router, redis: Redis) {
         let user: any = await players.findOne({ discordId: req.session.discordId })
         if (user.banned) return res.redirect("/packs/error?errno=1")
         
-        let rpUser = await rpUsers.findOne({ id: user.discordId })
+        let rpUser = await rpUsers.findOne({ id: user.discordID })
         if (!rpUser) {
             rpUsers.insertOne({ _id: user.discordId, count: 1, banned: false})
             resourcePacks.count({}, (err: any, num: any) => {
                 res.redirect("/packs/upload?code="+codes[num])
                 resourcePacks.insertOne({
                     _id: codes[num],
-                    userId: user.discordId,
+                    userId: user.discordID,
                     size: null,
                     downloadedSize: 0
                 })
@@ -36,12 +36,12 @@ export function rps(router: Router, redis: Redis) {
         } else {
             if (rpUser.banned) return res.redirect("/packs/error?errno=1")
             if (rpUser.count >9) return res.redirect("/packs/error?errno=2")
-            rpUsers.insertOne({ _id: user.discordId, count: rpUser.count+1, banned: rpUser.banned})
+            rpUsers.insertOne({ _id: user.discordID, count: rpUser.count+1, banned: rpUser.banned})
             resourcePacks.count({}, (err: any, num: any) => {
                 res.redirect("/packs/upload?code="+codes[num])
                 resourcePacks.insertOne({
                     _id: codes[num],
-                    userId: user.discordId,
+                    userId: user.discordID,
                     size: null,
                     downloadedSize: 0
                 })
@@ -53,7 +53,7 @@ export function rps(router: Router, redis: Redis) {
         let pack: any = await resourcePacks.findOne({ id: req.body.code })
         
         if (!pack) return res.sendStatus(404)
-        if (req.session.discordId != pack.userId) return res.sendStatus(401)
+        if (req.session.discordID != pack.userId) return res.sendStatus(401)
         
         let chunk: any = JSON.stringify(req.body.chunk)
         if(Crypto.MD5(chunk).toString() != req.body.hash) {
@@ -71,12 +71,13 @@ export function rps(router: Router, redis: Redis) {
     })
     
     router.get("/getPack/:code", async(req: any, res: any) => {
-        if (!(await resourcePacks.findOne({ _id: req.params.code }))) res.sendStatus(404)
+        let pack = await resourcePacks.findOne({ _id: req.params.code.toString() })
+        if (!pack || pack.downloadedSize != pack.size) res.sendStatus(404)
         res.sendFile("./packs/zip/"+req.params.code+".zip")
     })
     
     router.get("/getPackData/:code", async(req: any, res: any) => {
-        let pack = await resourcePacks.findOne({ _id: req.params.code })
+        let pack = await resourcePacks.findOne({ _id: req.params.code.toString() })
         
         if (!pack) return res.send(404+" "+req.params.code+" "+JSON.stringify(req.session))
         res.send({ finished: pack.downloadedSize == pack.size })
