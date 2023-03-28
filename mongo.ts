@@ -22,6 +22,7 @@ export interface ResourcePack {
     userId: string, // Author id
     size: number | null, 
     downloadedSize: number, // Saved size
+    signPlaced: boolean
 }
 
 export let players: Collection<Player>;
