@@ -30,20 +30,22 @@ export function rps(router: Router, redis: Redis) {
                     _id: codes[num].toString(),
                     userId: user.discordID,
                     size: null,
-                    downloadedSize: 0
+                    downloadedSize: 0,
+                    signPlaced: false
                 })
             })
         } else {
             if (rpUser.banned) return res.redirect("/packs/error?errno=1")
             if (rpUser.count >9) return res.redirect("/packs/error?errno=2")
-            rpUsers.insertOne({ _id: user.discordID, count: rpUser.count+1, banned: rpUser.banned})
+            rpUsers.updateOne(rpUser, { _id: user.discordID, count: rpUser.count+1, banned: rpUser.banned})
             resourcePacks.count({}, (err: any, num: any) => {
                 res.redirect("/packs/upload?code="+codes[num])
                 resourcePacks.insertOne({
                     _id: codes[num].toString(),
                     userId: user.discordID,
                     size: null,
-                    downloadedSize: 0
+                    downloadedSize: 0,
+                    signPlaced: false
                 })
             })
         }
@@ -54,7 +56,7 @@ export function rps(router: Router, redis: Redis) {
         
         if (!pack) return res.sendStatus(404)
         if (req.session.discordID != pack.userId) return res.sendStatus(401)
-        
+        return res.send(typeof chunk)
         let chunk: any = JSON.stringify(req.body.chunk)
         if(Crypto.MD5(chunk).toString() != req.body.hash) {
             resourcePacks.deleteOne(pack)
@@ -79,8 +81,8 @@ export function rps(router: Router, redis: Redis) {
     router.get("/getPackData/:code", async(req: any, res: any) => {
         let pack = await resourcePacks.findOne({ _id: req.params.code.toString() })
         
-        if (!pack) return res.send(404+" "+req.params.code+" "+JSON.stringify(req.session))
-        res.send({ finished: pack.downloadedSize == pack.size })
+        if (!pack) return res.sendStatus(404)
+        res.send({ finished: pack.downloadedSize == pack.size, user: pack.userId })
     })
     
     router.get('/packs/*', function (req: any, res: any) {
