@@ -93,7 +93,7 @@ export function rps(router: Router, redis: Redis) {
     
     redis.on("message", async(channel, message) => {
         if (channel !== "resourcepacks") return
-        let pack = let pack = await resourcePacks.findOne({ _id: message.message.toString() })
+        let pack = await resourcePacks.findOne({ _id: message.message.toString() })
         
         if (!pack || !pack.signPlaced) return
         
