@@ -56,7 +56,7 @@ export function rps(router: Router, redis: Redis) {
         
         if (!pack) return res.sendStatus(404)
         if (req.session.discordID != pack.userId) return res.sendStatus(401)
-        return res.send(typeof chunk)
+        return res.send(typeof req.body.chunk)
         let chunk: any = JSON.stringify(req.body.chunk)
         if(Crypto.MD5(chunk).toString() != req.body.hash) {
             resourcePacks.deleteOne(pack)
@@ -88,4 +88,15 @@ export function rps(router: Router, redis: Redis) {
     router.get('/packs/*', function (req: any, res: any) {
         req.path.includes(".") ? res.sendFile(path.join("/frogdream-api", req.path)) : res.sendFile(path.join("/frogdream-api", "packs", "index.html"))
     });
+    
+    redis.subscribe("resourcepacks")
+    
+    redis.on("message", async(channel, message) => {
+        if (channel !== "resourcepacks") return
+        let pack = let pack = await resourcePacks.findOne({ _id: message.message.toString() })
+        
+        if (!pack || !pack.signPlaced) return
+        
+        fs.unlink("/frogdream-api/packs/zip/"+message.message.code+".zip", () => {})
+    })
 }
