@@ -42,6 +42,8 @@ app.use(express.urlencoded({ extended: true }))
 const RedisStore = connectRedis(session);
 
 const redisClient = new Redis()
+const redisSubscriber = new Redis()
+
 console.log("Connected to Redis")
 app.use(
     session({
@@ -77,7 +79,7 @@ router.get("/info", async (req: Request, res: Response) => {
     res.json({id: req.session.discordID, user: info})
 })
 
-configureAuth(router, redisClient)
+configureAuth(router, redisSubscriber)
 
 rps(router, redisClient)
 
