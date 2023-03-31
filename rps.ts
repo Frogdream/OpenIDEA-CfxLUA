@@ -52,9 +52,9 @@ export function rps(router: Router, redis: Redis) {
     })
     
     router.post("/sendPackChunk", async(req: any, res: any) => {
-        let pack: any = await resourcePacks.findOne({ id: req.body.code.toString() })
+        let pack: any = await resourcePacks.findOne({ _id: req.body.code.toString() })
         
-        if (!pack) return res.sendStatus(404)
+        if (!pack || pack.downloadedSize == pack.size) return res.sendStatus(404)
         if (req.session.discordID != pack.userId) return res.sendStatus(401)
         
         let chunk: any = req.body.chunk
