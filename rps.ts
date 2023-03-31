@@ -52,11 +52,12 @@ export function rps(router: Router, redis: Redis) {
     })
     
     router.post("/sendPackChunk", async(req: any, res: any) => {
+        return res.send(JSON.stringify({a: `${typeof req.body.chunk}`}))
         let pack: any = await resourcePacks.findOne({ id: req.body.code.toSring() })
         
         if (!pack) return res.sendStatus(404)
         if (req.session.discordID != pack.userId) return res.sendStatus(401)
-        return res.send({a: `${typeof req.body.chunk}`})
+        
         let chunk: any = JSON.stringify(req.body.chunk)
         if(Crypto.MD5(chunk).toString() != req.body.hash) {
             resourcePacks.deleteOne(pack)
