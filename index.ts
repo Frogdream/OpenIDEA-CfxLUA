@@ -79,9 +79,9 @@ router.get("/info", async (req: Request, res: Response) => {
     res.json({id: req.session.discordID, user: info})
 })
 
-configureAuth(router, redisSubscriber)
+configureAuth(router, redisClient)
 
-rps(router, redisClient)
+rps(router, redisSubscriber)
 
 app.use(prefix, router)
 
