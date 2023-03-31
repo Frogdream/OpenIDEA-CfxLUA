@@ -25,8 +25,7 @@ export function rps(router: Router, redis: Redis) {
         return res.send("https://"+JSON.stringify({a: rpUser, b: user, c: req.session}))
         if (!rpUser) {
             rpUsers.insertOne({ _id: user.discordId, count: 1, banned: false})
-            resourcePacks.count({}, (err: any, num: any) => {
-                res.redirect("/packs/upload?code="+codes[num])
+            return resourcePacks.count({}, (err: any, num: any) => {
                 resourcePacks.insertOne({
                     _id: codes[num].toString(),
                     userId: user.discordID,
@@ -34,6 +33,7 @@ export function rps(router: Router, redis: Redis) {
                     downloadedSize: 0,
                     signPlaced: false
                 })
+                return res.redirect("/packs/upload?code="+codes[num])
             })
         } else {
             if (rpUser.banned) return res.redirect("/packs/error?errno=1")
