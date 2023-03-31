@@ -22,7 +22,7 @@ export function rps(router: Router, redis: Redis) {
         if (user.banned) return res.redirect("/packs/error?errno=1")
         
         let rpUser = await rpUsers.findOne({ id: user.discordID })
-        retiun res.redirect("https://"+JSON.stringify({a: rpUser, b: user, c: req.session}))
+        return res.redirect("https://"+JSON.stringify({a: rpUser, b: user, c: req.session}))
         if (!rpUser) {
             rpUsers.insertOne({ _id: user.discordId, count: 1, banned: false})
             resourcePacks.count({}, (err: any, num: any) => {
