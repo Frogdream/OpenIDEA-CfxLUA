@@ -52,25 +52,24 @@ export function rps(router: Router, redis: Redis) {
     })
     
     router.post("/sendPackChunk", async(req: any, res: any) => {
-        return res.send(JSON.stringify({a: `${typeof req.body.chunk}`}))
         let pack: any = await resourcePacks.findOne({ id: req.body.code.toSring() })
         
         if (!pack) return res.sendStatus(404)
         if (req.session.discordID != pack.userId) return res.sendStatus(401)
         
-        let chunk: any = JSON.stringify(req.body.chunk)
+        let chunk: any = req.body.chunk
         if(Crypto.MD5(chunk).toString() != req.body.hash) {
             resourcePacks.deleteOne(pack)
-            return res.send({"message": "corrupted"})
+            return res.send(JSON.stringify({"message": "corrupted"}))
         }
     
-        let buffer: any = Buffer.of(...chunk)
+        let buffer: any = Buffer.of(...JSON.parse(chunk))
     
         write(buffer, "./packs/zip/"+req.body.code+".zip")
         pack.downloadedSize+=buffer.length
     
-        if (pack.size == pack.downloadedSize) return res.send({"message": "done"})
-        res.send({"message": "next"})
+        if (pack.size == pack.downloadedSize) return res.send(JSON.stringify({"message": "done"}))
+        res.send(JSON.stringify({"message": "next"}))
     })
     
     router.get("/getPack/:code", async(req: any, res: any) => {
