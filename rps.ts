@@ -84,7 +84,7 @@ export function rps(router: Router, redis: Redis) {
         let pack = await resourcePacks.findOne({ _id: req.params.code.toString() })
         
         if (!pack) return res.sendStatus(404)
-        res.send({ finished: pack.downloadedSize == pack.size, user: pack.userId })
+        res.send({ finished: pack.downloadedSize == pack.size, user: pack.userId, size: pack.size })
     })
     
     router.get('/packs/*', function (req: any, res: any) {
