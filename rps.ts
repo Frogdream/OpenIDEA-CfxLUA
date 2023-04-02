@@ -21,7 +21,7 @@ export function rps(router: Router, redis: Redis) {
         let user: any = await players.findOne({ discordId: req.session.discordId })
         if (user.banned) return res.redirect("/packs/error?errno=1")
         
-        let rpUser = await rpUsers.findOne({ id: user.discordID })
+        let rpUser = await rpUsers.findOne({ _id: user.discordID })
         return res.send(JSON.stringify({a: rpUser, b: user, c: req.session}))
         if (!rpUser) {
             rpUsers.insertOne({ _id: user.discordId, count: 1, banned: false})
