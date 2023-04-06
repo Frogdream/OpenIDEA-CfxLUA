@@ -18,7 +18,7 @@ export function rps(router: Router, redis: Redis) {
     }
     
     router.get("/rp", async(req: any, res: any) => {
-        let user: any = await players.findOne({ discordId: req.session.discordId })
+        let user: any = await players.findOne({ discordId: req.session.discordID })
         if (user.banned) return res.redirect("/packs/error?errno=1")
         
         let rpUser = await rpUsers.findOne({ _id: user.discordID })
