@@ -23,7 +23,7 @@ export function rps(router: Router, redis: Redis) {
         
         let rpUser = await rpUsers.findOne({ _id: user.discordID })
         return res.send(JSON.stringify({a: rpUser, b: user, c: req.session}))
-        if (!rpUser) {
+        if (!rpUser || rpUser == undefined) {
             rpUsers.insertOne({ _id: user.discordId, count: 1, banned: false})
             return resourcePacks.count({}, (err: any, num: any) => {
                 resourcePacks.insertOne({
