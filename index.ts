@@ -9,7 +9,7 @@ import Redis from 'ioredis';
 import { configureAuth } from './auth.js';
 import { rps } from './rps.js';
 import path from "path"
-import {lRouter} from "./launcher";
+import {lRouter} from "./launcher.js";
 
 const app: Express = express();
 const port = process.env.PORT
