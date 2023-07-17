@@ -70,7 +70,7 @@ app.use(express.static("static"))
 
 
 
-
+app.use("/launcher", lRouter)
 let router = Router()
 oauth2(router)
 
