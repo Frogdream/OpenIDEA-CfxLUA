@@ -36,10 +36,10 @@ export function rps(router: Router, redis: Redis) {
                 return res.redirect("/packs/upload?code="+codes[num])
             })
         } else {
-            if (rpUser == undefined) return res.send("Каким образом это произошло???\nСообщите INotSleep если вы получили эту ошибку.\nCODE: BRUH")
+            if (rpUser == null) return res.send("Каким образом это произошло???\nСообщите INotSleep если вы получили эту ошибку.\nCODE: BRUH")
             if (rpUser?.banned) return res.redirect("/packs/error?errno=1")
-            if (rpUser?.count >9) return res.redirect("/packs/error?errno=2")
-            rpUsers.updateOne(rpUser ?? {}, { _id: user.discordID, count: rpUser?.count+1, banned: rpUser?.banned})
+            if (rpUser!!.count > 9) return res.redirect("/packs/error?errno=2")
+            rpUsers.updateOne(rpUser ?? {}, { _id: user.discordID, count: rpUser!!.count+1, banned: rpUser?.banned})
             resourcePacks.count({}, (err: any, num: any) => {
                 res.redirect("/packs/upload?code="+codes[num])
                 resourcePacks.insertOne({
