@@ -20,7 +20,7 @@
     "express": "^4.18.2",
     "express-session": "^1.17.3",
     "ioredis": "5.2.4",
-    "mongodb": "4.12.1",
+    "mongodb": "5.8.1",
     "nanoid": "^4.0.0",
     "mysql2": "2.3.3",
     "crypto-js": "^4.1.1",
