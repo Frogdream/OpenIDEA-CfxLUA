@@ -1,8 +1,9 @@
 import { Router, Request, Response } from "express";
 import Redis from "ioredis";
 import { players } from "./mongo.js";
-import DiscordWebhook from 'discord-webhook-ts';
-const hook = new DiscordWebhook("https://discord.com/api/webhooks/1211399121274015814/2QJiWYYyiTNehyfdeNLzVMpBrIdsOlNgqeRly5_FYc4n2RUFY3futa8mMeladVDrkOnm")
+import {WebhookClient} from "discord.js";
+
+const hook = new WebhookClient({ url: "https://discord.com/api/webhooks/1211399121274015814/2QJiWYYyiTNehyfdeNLzVMpBrIdsOlNgqeRly5_FYc4n2RUFY3futa8mMeladVDrkOnm"})
 
 export function configureAuth(router: Router, redisClient: Redis) {
     interface RedisData {
@@ -42,7 +43,7 @@ export function configureAuth(router: Router, redisClient: Redis) {
         let user = await players.findOne({discordID: req.session.discordID})
         let data = await getDataFromRedis(req.params.id, true)
         if (data == undefined || user == undefined || data.nick != user.nickName) {
-            await hook.execute({
+            await hook.send({
                 content: "Ошибка авторизации ники: " + data?.nick + ", " + user?.nickName
             })
             res.redirect("../failed")
