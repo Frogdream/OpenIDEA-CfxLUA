@@ -10,7 +10,6 @@ import { configureAuth } from './auth.js';
 import { rps } from './rps.js';
 import path from "path"
 import {lRouter} from "./launcher.js";
-import {easydonate_router} from "./easydonate.js";
 
 const app: Express = express();
 const port = process.env.PORT
@@ -30,7 +29,6 @@ declare module 'express-session' {
       oauth2: OAuth2Session,
       redirect: string,
       discordID: string,
-      email: string,
       nick: string // auth only
     }
 }
@@ -84,8 +82,9 @@ router.get("/info", async (req: Request, res: Response) => {
 configureAuth(router, redisClient)
 
 rps(router, redisSubscriber)
-router.use(easydonate_router);
+
 app.use(prefix, router)
+
 
 
 
