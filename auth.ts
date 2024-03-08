@@ -48,12 +48,12 @@ export function configureAuth(router: Router, redisClient: Redis) {
         let user = await players.findOne({ discordID: req.session.discordID });
         let data = await getDataFromRedis(req.params.id, true);
         if (data === undefined || user === undefined || data.nick !== user.nickName) {
-            let content = `Ошибка авторизации ники: ${data?.nick}, ${user?.nickName}`;
+            let content = `Ошибка авторизации ники: ${data?.nick}, ${user?.nickName} (<@${req.session.discordID}>)`;
             if (data?.nick !== undefined && user?.nickName !== undefined) {
                 content += `\n<@&999735598334083113> <@&1060996391972900964>`;
             }
             await hook.send({
-                content
+                content: content
             });
             res.redirect("../failed");
             return;
