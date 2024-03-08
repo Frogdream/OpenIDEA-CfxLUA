@@ -21,7 +21,7 @@ export function configureAuth(router: Router, redisClient: Redis) {
             data = await redisClient.getdel("id:" + id);
         }
         console.log(data);
-        if (data === undefined) {
+        if (data == undefined) {
             return;
         }
         let parsed = JSON.parse(data);
@@ -32,7 +32,7 @@ export function configureAuth(router: Router, redisClient: Redis) {
         let id = req.params.id;
         console.log(`id:${id}`);
         let parsed = await getDataFromRedis(id, false);
-        if (parsed === undefined) {
+        if (parsed == undefined) {
             res.redirect("../failed");
             return;
         }
@@ -47,9 +47,9 @@ export function configureAuth(router: Router, redisClient: Redis) {
     router.get("/confirm/:id", async (req: Request, res: Response) => {
         let user = await players.findOne({ discordID: req.session.discordID });
         let data = await getDataFromRedis(req.params.id, true);
-        if (data === undefined || user === undefined || data.nick !== user.nickName) {
+        if (data == undefined || user == undefined || data.nick != user.nickName) {
             let content = `Ошибка авторизации ники: ${data?.nick}, ${user?.nickName} (<@${req.session.discordID}>)`;
-            if (data?.nick !== undefined && user?.nickName !== undefined) {
+            if (data?.nick != undefined && user?.nickName != undefined) {
                 content += `\n<@&999735598334083113> <@&1060996391972900964>`;
             }
             await hook.send({
