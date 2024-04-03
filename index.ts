@@ -136,7 +136,7 @@ async function getHeadURLByName(nick: string): Promise<any> {
 	  })
 	
 	try {
-		let result : any = await mysqlDB.execute(`SELECT * FROM \`Skins\` WHERE \`Skins\`.\`Nick\`='${nick}'`);
+		let result : any = await mysqlDB.execute(`SELECT * FROM \`sr_player_skins\` WHERE \`sr_player_skins\`.\`last_known_name\`='${nick}'`);
 		if (!result[0][0]) return `https://minotar.net/skin/${nick}`;
 		return JSON.parse(base64Decode(result[0][0]["Value"])).textures.SKIN.url
 	} catch (e) {
