@@ -101,56 +101,21 @@ app.get("/skins", function (req, res) {
   res.sendFile(path.join('./build', 'index.html'));
 });
 
-function base64Decode(base64: string): string {
-    return Buffer.from(base64, 'base64').toString('utf-8');
-}
-
-async function getSelectedSkin(player: string): Promise<any> {	
-    let mysqlDB = await mysql.createConnection({
-	      host: "localhost",
-	      port: 3306,
-	      user: "u3_uT3J2raCdp",
-	      password: ".Czp=o0byC!+VE6KVbWBQQjQ",
-	      database: "s3_skinsrestorer",
-		  Promise: Promise
-	  })
-	
-	try {
-		let result : any = await mysqlDB.execute(`SELECT * FROM \`Players\` WHERE \`Players\`.\`Nick\`='${player}'`);
-		if (!result[0][0]) return player;
-		return result[0][0]["Skin"]
-	} catch (e) {
-	} finally {
-		await mysqlDB.end();
-	}
-}
 
 async function getHeadURLByName(nick: string): Promise<any> {	
-    let mysqlDB = await mysql.createConnection({
-	      host: "localhost",
-	      port: 3306,
-	      user: "u3_uT3J2raCdp",
-	      password: ".Czp=o0byC!+VE6KVbWBQQjQ",
-	      database: "s3_skinsrestorer",
-		  Promise: Promise
-	  })
-	
-	try {
-		let result : any = await mysqlDB.execute(`SELECT * FROM \`sr_player_skins\` WHERE \`sr_player_skins\`.\`last_known_name\`='${nick}'`);
-		if (!result[0][0]) return `https://minotar.net/skin/${nick}`;
-		return JSON.parse(base64Decode(result[0][0]["Value"])).textures.SKIN.url
-	} catch (e) {
-	} finally {
-		await mysqlDB.end();
-	}
+    let player = await players.findOne({nickName: nick})
+
+
+    let skin = await axios.get("http://node.l0sty.ru:9010/skin", {params: {nick: nick, uuid: player?.uuid}})
+    return skin.data
 }
-import mysql from "mysql2/promise"
 app.get("/getTextureURL/:player", async(req, res) => {
-    let skin = await getHeadURLByName(await getSelectedSkin(req.params.player.replace(".png", "")))
+    let skin = await getHeadURLByName(req.params.player.replace(".png", ""))
     res.send(skin)
 })
 
 import * as canvas from "canvas"
+import axios from 'axios';
 
 async function generateHeadFromTexture(texture: any, mul: any) {
     function _resize(img: any, scale: any ){
