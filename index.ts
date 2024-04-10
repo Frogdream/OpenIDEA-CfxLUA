@@ -106,7 +106,7 @@ async function getHeadURLByName(nick: string): Promise<any> {
     let player = await players.findOne({nickName: nick})
 
 
-    let skin = await axios.get("http://node.l0sty.ru:9010/skin", {params: {nick: nick, uuid: player?["uuid"]}})
+    let skin = await axios.get("http://node.l0sty.ru:9010/skin", {params: {nick: nick, uuid: player?.uuid}})
     return skin.data
 }
 app.get("/getTextureURL/:player", async(req, res) => {
@@ -200,7 +200,7 @@ async function generateHeadFromTexture(texture: any, mul: any) {
     })
 }
 app.get("/getUserHead/:player", async(req: any, res: any) => {
-  let skin = await generateHeadFromTexture(await getHeadURLByName(await getSelectedSkin(req.params.player.split(".")[0])), 4)
+  let skin = await generateHeadFromTexture(await getHeadURLByName(req.params.player.split(".")[0]), 4)
   res.send(skin)
 })
 
