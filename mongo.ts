@@ -9,7 +9,9 @@ export interface Player {
     nickName: string,
     email: string,
     isBanned: boolean,
-    reason: string | null
+    reason: string | null,
+    bedrockNickName: string | null,
+    uuid: string
 }
 export interface RpUser {
     _id: any, // DiscordID
