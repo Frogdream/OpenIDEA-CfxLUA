@@ -112,7 +112,7 @@ async function getHeadURLByName(nick: string): Promise<any> {
 
 
     let skin = await axios.get("http://node.l0sty.ru:7010/skin", {params: {nick: nick, uuid: player.uuid}})
-    if (skin.status == HttpStatusCode.NotFound) {
+    if (skin.status == 404) {
         return "https://textures.minecraft.net/texture/dc0fcfaf2aa040a83dc0de4e56058d1bbb2ea40157501f3e7d15dc245e493095"
     }
     return skin.data
@@ -123,7 +123,7 @@ app.get("/getTextureURL/:player", async(req, res) => {
 })
 
 import * as canvas from "canvas"
-import axios, { HttpStatusCode } from 'axios';
+import axios from 'axios';
 
 async function generateHeadFromTexture(texture: any, mul: any) {
     function _resize(img: any, scale: any ){
