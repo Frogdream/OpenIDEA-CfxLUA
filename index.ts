@@ -106,16 +106,26 @@ async function getHeadURLByName(nick: string): Promise<any> {
     let player = await players.findOne({nickName: nick})
 
     if (player == null) {
-        let skin = await axios.get("http://node.l0sty.ru:7010/skin", {params: {nick: nick}})
+        try {
+            let skin = await axios.get("http://node.l0sty.ru:7010/skin", {params: {nick: nick}})
+            return skin.data
+        } catch (error : any) {
+            if (error.response && error.response.status == 404) {
+                return "https://textures.minecraft.net/texture/dc0fcfaf2aa040a83dc0de4e56058d1bbb2ea40157501f3e7d15dc245e493095"
+            }
+            throw error
+        }
+    }
+
+    try {
+        let skin = await axios.get("http://node.l0sty.ru:7010/skin", {params: {nick: nick, uuid: player.uuid}})
         return skin.data
+    } catch (error : any) {
+        if (error.response && error.response.status == 404) {
+            return "https://textures.minecraft.net/texture/dc0fcfaf2aa040a83dc0de4e56058d1bbb2ea40157501f3e7d15dc245e493095"
+        }
+        throw error
     }
-
-
-    let skin = await axios.get("http://node.l0sty.ru:7010/skin", {params: {nick: nick, uuid: player.uuid}})
-    if (skin.status == 404) {
-        return "https://textures.minecraft.net/texture/dc0fcfaf2aa040a83dc0de4e56058d1bbb2ea40157501f3e7d15dc245e493095"
-    }
-    return skin.data
 }
 app.get("/getTextureURL/:player", async(req, res) => {
     let skin = await getHeadURLByName(req.params.player.replace(".png", ""))
