@@ -18,7 +18,7 @@ export function configureAuth(router: Router, redisClient: Redis) {
         if (!delet) {
             data = await redisClient.get("id:" + id);
         } else {
-            data = await redisClient.getdel("id:" + id);
+            data = await redisClient.get("id:" + id);
         }
         console.log(data);
         if (data == undefined) {
@@ -58,7 +58,7 @@ export function configureAuth(router: Router, redisClient: Redis) {
             res.redirect("../failed");
             return;
         }
-        await redisClient.publish("auth", user.nickName);
+        await redisClient.publish("auth", req.params.id);
         res.render("successful", { nick: user.nickName });
     });
 
