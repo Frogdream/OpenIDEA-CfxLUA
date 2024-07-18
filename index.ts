@@ -218,7 +218,7 @@ async function generateHeadFromTexture(texture: any, mul: any) {
     })
 }
 app.get("/getUserHead/:player", async(req: any, res: any) => {
-  res.set('Cache-Control', 'no-store')
+  res.set('Cache-Control', 'max-age=10800')
   res.set("Content-Type", "image/png")
 
   let skin = await generateHeadFromTexture(await getHeadURLByName(req.params.player.split(".")[0]), 4)
