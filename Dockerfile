@@ -7,8 +7,8 @@ WORKDIR /app
 COPY package*.json tsconfig.json ./
 RUN npm install
 
-# Copy source files
-COPY src ./src
+# Copy all .ts files and any other needed files (e.g., views, public assets, etc.)
+COPY . .
 
 # Build the app
 RUN npm run build
@@ -22,11 +22,8 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install --omit=dev
 
-# Copy built files from builder stage
+# Copy built files from builder
 COPY --from=builder /app/dist ./dist
-
-# If you have any static files or views, copy them here too if needed
-# COPY --from=builder /app/public ./public
 
 # Expose your app's port
 EXPOSE 3000
