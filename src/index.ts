@@ -8,8 +8,6 @@ import { getEnvOr } from './utils.js';
 import Redis from 'ioredis';
 import { configureAuth } from './auth.js';
 import { rps } from './rps.js';
-import path from "path"
-import {lRouter} from "./launcher.js";
 
 const app: Express = express();
 const port = process.env.PORT
@@ -66,11 +64,6 @@ app.use(express.static("static"))
 
 
 
-
-
-
-
-app.use("/launcher", lRouter)
 let router = Router()
 oauth2(router)
 
