@@ -45,7 +45,7 @@ const redisSubscriber = new Redis()
 console.log("Connected to Redis")
 app.use(
     session({
-        store: new RedisStore({ host: '127.0.0.1', port: 6379, client: redisClient}),
+        store: new RedisStore({ host: 'redis', port: 6379, client: redisClient}),
         resave: false,
         saveUninitialized: false,
         secret: getEnvOr("SESSION_SECRET", "ggwpc"),
