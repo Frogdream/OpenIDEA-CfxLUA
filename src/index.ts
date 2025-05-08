@@ -39,8 +39,8 @@ app.use(express.urlencoded({ extended: true }))
 
 const RedisStore = connectRedis(session);
 
-const redisClient = new Redis()
-const redisSubscriber = new Redis()
+const redisClient = new Redis(6379, "redis")
+const redisSubscriber = new Redis(6379, "redis")
 
 console.log("Connected to Redis")
 app.use(
