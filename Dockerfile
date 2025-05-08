@@ -27,6 +27,7 @@ COPY --from=builder /app/dist ./dist
 
 # If you have any static files or views, copy them here too if needed
 # COPY --from=builder /app/public ./public
+COPY .env .env
 
 # Expose your app's port
 EXPOSE 8001
