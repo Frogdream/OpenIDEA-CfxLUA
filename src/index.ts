@@ -10,7 +10,7 @@ import { configureAuth } from './auth.js';
 import { rps } from './rps.js';
 
 const app: Express = express();
-const port = process.env.PORT
+const port = 8001
 
 
 const prefix = getEnvOr("PREFIX", "")
