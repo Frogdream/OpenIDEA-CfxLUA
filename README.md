@@ -1,2 +1,1 @@
-# Frogdream API
-API.
+# /minecraft/api
