@@ -28,7 +28,7 @@
     "nanoid": "^4.0.0"
   },
   "devDependencies": {
-    "@types/connect-redis": "^0.0.19",
+    "@types/connect-redis": "^0.0.23",
     "@types/cookie-parser": "^1.4.3",
     "@types/crypto-js": "^4.1.1",
     "@types/ejs": "^3.1.1",
